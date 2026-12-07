@@ -1,0 +1,43 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.checkbox {
+  @extend %vertical-align;
+
+  position: relative;
+  cursor: pointer;
+
+  &__box {
+    @extend %visually-hidden;
+  }
+
+  &__style {
+    position: absolute;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid $gray;
+  }
+
+  &__box:checked + &__style {
+    border-color: $accent;
+
+    &::before {
+      @extend %pos-center-xy;
+
+      content: '';
+      width: 18px;
+      height: 14px;
+      background-image: url('../../../assets/check.svg');
+    }
+  }
+
+  &__box:focus-visible + &__style {
+    outline: 2px solid $black;
+    outline-offset: 2px;
+  }
+
+  &__text {
+    @include control-text;
+  }
+}

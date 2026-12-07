@@ -1,0 +1,36 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.btn {
+  @extend %flex-center;
+  @include font(16px, 19px);
+
+  width: 286px;
+  height: 64px;
+  border: 1px solid $black;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.3s all;
+
+  @include media-down(lg) {
+    @include font(14px, 16px);
+
+    width: 260px;
+    height: 40px;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      border-color: $accent;
+      background-color: $accent;
+      color: #fff;
+    }
+  }
+
+  &:disabled {
+    border-color: $gray;
+    background-color: $gray;
+    color: #fff;
+    pointer-events: none;
+  }
+}

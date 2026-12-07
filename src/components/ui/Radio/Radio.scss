@@ -1,0 +1,45 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.radio {
+  @extend %vertical-align;
+
+  position: relative;
+  cursor: pointer;
+
+  &__box {
+    @extend %visually-hidden;
+  }
+
+  &__style {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: $gray;
+
+    &::before {
+      @extend %pos-center-xy;
+
+      content: '';
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #fff;
+    }
+  }
+
+  &__box:checked + &__style {
+    background-color: $accent;
+  }
+
+  &__box:focus-visible + &__style {
+    outline: 2px solid $black;
+    outline-offset: 2px;
+  }
+
+  &__text {
+    @include control-text;
+  }
+}

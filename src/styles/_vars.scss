@@ -1,0 +1,44 @@
+// colors
+$accent: #f00;
+$black: #232323;
+$gray: #b3b3b3;
+$gray-dark: #4f4f4f;
+
+$container: 1470px;
+$gap: 15px;
+
+$font-text: 'Roboto', sans-serif;
+$font-title: 'Playfair Display', serif;
+
+$breakpoints: (
+  lg: 991px,
+  md: 767px,
+  sm: 575px,
+);
+
+%vertical-align {
+  display: flex;
+  align-items: center;
+}
+
+%flex-center {
+  @extend %vertical-align;
+
+  justify-content: center;
+}
+
+%pos-center-xy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+%visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

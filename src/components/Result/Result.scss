@@ -1,0 +1,65 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.calculator-form {
+  &__calc-btn {
+    margin: 55px 0 40px;
+
+    @include media-down(lg) {
+      margin: 50px 0;
+    }
+
+    @include media-down(sm) {
+      margin: 22px 0 24px;
+    }
+  }
+
+  &__output {
+    @include font(30px, 40px);
+
+    display: block;
+    margin-bottom: 10px;
+    font-family: $font-title;
+    font-weight: 700;
+
+    @include media-down(lg) {
+      @include font(22px, 29px);
+
+      margin-bottom: 16px;
+    }
+
+    @include media-down(sm) {
+      @include font(16px, 21px);
+
+      margin-bottom: 20px;
+    }
+
+    span {
+      display: inline-block;
+      margin-left: 24px;
+      color: $accent;
+
+      @include media-down(lg) {
+        margin-left: 12px;
+      }
+
+      @include media-down(sm) {
+        margin-left: 8px;
+      }
+    }
+  }
+
+  &__small-text {
+    @include font(12px, 14px);
+
+    display: block;
+    margin-bottom: 35px;
+    color: #000;
+
+    @include media-down(sm) {
+      @include font(10px, 12px);
+
+      margin-bottom: 22px;
+    }
+  }
+}

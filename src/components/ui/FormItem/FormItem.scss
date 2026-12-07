@@ -1,0 +1,37 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.calculator-form {
+  &__item {
+    &:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    &--range {
+      padding-bottom: 35px;
+
+      @include media-down(sm) {
+        padding-bottom: 30px;
+      }
+    }
+  }
+
+  &__item-title {
+    @include font(30px, 40px);
+
+    margin-bottom: 16px;
+    font-family: $font-title;
+    font-weight: 700;
+
+    @include media-down(lg) {
+      @include font(22px, 29px);
+    }
+
+    @include media-down(sm) {
+      @include font(16px, 19px);
+
+      margin-bottom: 14px;
+    }
+  }
+}

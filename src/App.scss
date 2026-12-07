@@ -1,0 +1,36 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.calculator {
+  padding: 78px 0;
+  background-color: rgba($gray, 0.1);
+
+  @include media-down(lg) {
+    padding: 40px 0;
+  }
+
+  @include media-down(sm) {
+    padding-top: 30px;
+  }
+
+  &__title {
+    @include font(55px, 73px);
+
+    max-width: 718px;
+    margin-bottom: 97px;
+    font-weight: 700;
+    color: $black;
+
+    @include media-down(lg) {
+      @include font(34px, 45px);
+
+      margin-bottom: 30px;
+    }
+
+    @include media-down(sm) {
+      @include font(28px, 37px);
+
+      margin-bottom: 24px;
+    }
+  }
+}

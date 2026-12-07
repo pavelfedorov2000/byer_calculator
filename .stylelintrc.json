@@ -1,0 +1,35 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss"
+  ],
+  "plugins": [
+    "stylelint-order"
+  ],
+  "rules": {
+    "order/order": [
+      [
+        "custom-properties",
+        {
+          "type": "at-rule",
+          "name": "extend"
+        },
+        {
+          "type": "at-rule",
+          "name": "include",
+          "hasBlock": false
+        },
+        "declarations",
+        {
+          "type": "at-rule",
+          "name": "include",
+          "hasBlock": true
+        },
+        "rules"
+      ]
+    ],
+    "selector-class-pattern": null,
+    "no-descending-specificity": null,
+    "scss/at-extend-no-missing-placeholder": true,
+    "scss/dollar-variable-empty-line-before": null
+  }
+}

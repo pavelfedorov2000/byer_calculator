@@ -1,0 +1,30 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.calculator-form {
+  width: 705px;
+
+  @include media-down(md) {
+    width: 100%;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include media-down(lg) {
+      gap: 50px;
+    }
+
+    @include media-down(sm) {
+      gap: 20px;
+    }
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
